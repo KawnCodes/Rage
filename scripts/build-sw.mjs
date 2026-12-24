@@ -17,6 +17,7 @@ export function gameFiles() {
       if (ent.name.startsWith('.')) continue;
       const abs = path.join(dir, ent.name);
       const r = rel ? `${rel}/${ent.name}` : ent.name;
+      if (r === 'party') continue; // Settee Yetis is a separate, online-only game
       if (ent.isDirectory()) walk(abs, r);
       else if (r !== 'sw.js') out.push(r);
     }
@@ -66,6 +67,8 @@ self.addEventListener('fetch', (event) => {
   const scope = new URL(self.registration.scope);
   if (!url.pathname.startsWith(scope.pathname)) return;
   if (url.pathname.startsWith(scope.pathname + 'api/')) return;
+  // Settee Yetis lives here too but isn't part of RAGE: always from the network.
+  if (url.pathname.startsWith(scope.pathname + 'party')) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true }) ||
