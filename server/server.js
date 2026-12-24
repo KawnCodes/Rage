@@ -39,6 +39,7 @@ const MIME = {
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
+  '.woff2': 'font/woff2',
 };
 
 const CSP = [
@@ -76,6 +77,7 @@ function loadStatic(dir) {
   };
   walk(dir, '');
   if (files.has('/index.html')) files.set('/', files.get('/index.html'));
+  if (files.has('/party/index.html')) files.set('/party/', files.get('/party/index.html'));
   return files;
 }
 
@@ -380,6 +382,8 @@ export function createServer(opts = {}) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end('Not found');
     }
+    // Settee Yetis pages carry their own policy, because they talk to the party relay.
+    if (url.pathname.startsWith('/party/')) res.removeHeader('Content-Security-Policy');
     if (req.headers['if-none-match'] === f.etag) {
       res.writeHead(304, { ETag: f.etag });
       return res.end();

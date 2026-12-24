@@ -1,0 +1,54 @@
+body { min-height: 100%; display: flex; flex-direction: column; overflow-x: hidden; -webkit-text-size-adjust: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body.drawing { position: fixed; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+#bar { display: flex; align-items: center; height: 56px; padding: 0 14px; background: rgba(0,0,0,.22); font-weight: 800; flex: none; position: relative; }
+#bar:empty { display: none; }
+#bar .yeti { width: 40px; height: 43px; margin-right: 10px; }
+#bar .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .ctl { margin-left: 8px; min-width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(0,0,0,.28); font-weight: 800; font-size: 14px; padding: 0 12px; }
+#time { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--yel); width: 100%; transform-origin: left; }
+#app { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 18px 16px 24px; display: flex; flex-direction: column; }
+#app > * + * { margin-top: 14px; }
+h1 { font-size: 52px; line-height: .92; }
+h1 span { color: var(--yel); }
+h2 { font-size: 27px; line-height: 1.15; overflow-wrap: break-word; }
+h3 { font-size: 18px; }
+label { font-weight: 800; display: block; }
+input, textarea { display: block; width: 100%; margin-top: 6px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font-size: 21px; font-weight: 500; padding: 14px; }
+input:focus, textarea:focus, button:focus-visible { outline: 4px solid var(--yel); outline-offset: 2px; }
+input.code { font-family: Bowlby, sans-serif; font-size: 38px; text-align: center; letter-spacing: 8px; text-transform: uppercase; padding: 8px 0 8px 8px; }
+textarea { resize: none; height: 96px; }
+.btn { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #fff; color: var(--ink); font-size: 20px; font-weight: 800; padding: 12px 16px; text-align: center; text-decoration: none; line-height: 1.2; overflow-wrap: break-word; }
+.btn:active { transform: translateY(2px); }
+.btn.main { background: var(--yel); }
+.btn.soft { background: rgba(0,0,0,.28); color: #fff; min-height: 48px; font-size: 17px; }
+.btn:disabled { opacity: .4; }
+.btn small { display: block; font-weight: 500; font-size: 15px; }
+.pick { display: flex; align-items: center; justify-content: center; }
+.pick .yeti { width: 40px; height: 43px; margin-right: 12px; }
+.muted { opacity: .85; line-height: 1.4; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 50vh; }
+.mid .yeti { width: 170px; height: 181px; margin-bottom: 14px; animation: bob 2.4s ease-in-out infinite alternate; }
+.mid h2 { font-size: 34px; }
+.mid p { margin-top: 10px; font-size: 19px; }
+.yetis { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+.yetis button { width: 20%; border: 0; background: none; padding: 4px; }
+.yetis .yeti { width: 100%; height: auto; display: block; border-radius: 14px; padding: 4px; }
+.yetis button.on .yeti { background: var(--yel); }
+.yetis button:disabled { opacity: .22; }
+.crew { display: flex; flex-wrap: wrap; }
+.crew > * { display: flex; align-items: center; background: rgba(0,0,0,.25); color: #fff; border: 0; border-radius: 22px; padding: 4px 14px 4px 6px; margin: 0 8px 8px 0; font-weight: 800; min-height: 44px; }
+.crew .yeti { width: 32px; height: 34px; margin-right: 6px; }
+canvas.pad { display: block; background: #fff; border-radius: 16px; touch-action: none; margin-left: auto; margin-right: auto; }
+.inks { display: flex; justify-content: space-between; }
+.inks button { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(0,0,0,.25); }
+.inks button.on { border-color: #fff; box-shadow: 0 0 0 3px var(--yel); }
+.tools { display: flex; }
+.tools .btn { flex: 1; }
+.tools .btn + .btn { margin-left: 8px; }
+.host { margin-top: 26px !important; padding-top: 20px; border-top: 2px solid rgba(255,255,255,.25); }
+.host .btn { margin-top: 12px; }
+#toast { position: fixed; left: 16px; right: 16px; bottom: 24px; background: var(--ink); color: #fff; border-radius: 14px; padding: 14px 18px; font-weight: 800; text-align: center; opacity: 0; transform: translateY(20px); transition: .2s; pointer-events: none; }
+#toast.on { opacity: 1; transform: none; }
+@keyframes bob { to { transform: translateY(-10px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .mid .yeti { animation: none; } }
+@media (min-width: 900px) { .wide .host { order: -1; border: 0; margin-top: 0 !important; } }

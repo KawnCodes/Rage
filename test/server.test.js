@@ -128,3 +128,11 @@ test('quick play pairs two people, a third waits, and abandoned hosts are skippe
   assert.equal(d.role, 'host', 'a closed room is never matched');
   assert.notEqual(d.code, c.code);
 });
+
+test('the party game is served, with its own policy, and RAGE keeps the strict one', async () => {
+  const party = await fetch(base + '/party/');
+  assert.equal(party.status, 200);
+  assert.equal(party.headers.get('content-security-policy'), null, 'party pages set theirs in a meta tag');
+  assert.match(await party.text(), /http-equiv="Content-Security-Policy"/);
+  assert.match((await fetch(base + '/')).headers.get('content-security-policy'), /connect-src 'self'/);
+});

@@ -51,6 +51,8 @@ self.addEventListener('fetch', (event) => {
   const scope = new URL(self.registration.scope);
   if (!url.pathname.startsWith(scope.pathname)) return;
   if (url.pathname.startsWith(scope.pathname + 'api/')) return;
+  // Settee Yetis lives here too but isn't part of RAGE: always from the network.
+  if (url.pathname.startsWith(scope.pathname + 'party')) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true }) ||

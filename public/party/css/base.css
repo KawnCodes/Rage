@@ -1,0 +1,19 @@
+@font-face { font-family: Bowlby; src: url(../fonts/bowlby-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 500; src: url(../fonts/rubik-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 800; src: url(../fonts/rubik-800.woff2) format("woff2"); font-display: swap; }
+:root { --ink: #1d1424; --wall: #0e4a4c; --wall2: #135659; --sofa: #4b2458; --sofa2: #653476; --sofa3: #35173f; --yel: #ffd23f; --paper: #fff; --red: #e4432f; --grn: #2f9e54; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: Rubik, "Trebuchet MS", sans-serif; font-weight: 500; color: #fff; background: var(--wall); }
+h1, h2, h3, .big { font-family: Bowlby, "Arial Black", sans-serif; font-weight: 400; margin: 0; line-height: 1.05; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+b { font-weight: 800; }
+[hidden] { display: none !important; }
+/* One wall colour per game, on the TV and the phones alike. */
+.t-snack { --wall: #b8341f; --wall2: #c84029; }
+.t-legit { --wall: #1f4596; --wall2: #2751ab; }
+.t-doodle { --wall: #a62a6c; --wall2: #b7357b; }
+.t-odd { --wall: #2b6a34; --wall2: #34783e; }
+.t-race { --wall: #a8540f; --wall2: #b86119; }

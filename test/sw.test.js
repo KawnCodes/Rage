@@ -16,3 +16,8 @@ test('the offline cache covers every game file and nothing outside public/', () 
   assert.match(sw, /url\.pathname\.startsWith\(scope\.pathname \+ 'api\/'\)\) return;/, 'never caches the lobby API');
   assert.match(sw, /url\.origin !== self\.location\.origin\) return;/, 'never caches other sites');
 });
+
+test('RAGE\u2019s offline cache leaves the party game alone', () => {
+  assert.ok(!gameFiles().some((f) => f.startsWith('party')));
+  assert.match(render(), /url\.pathname\.startsWith\(scope\.pathname \+ 'party'\)\) return;/);
+});
